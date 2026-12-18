@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paisio</string>
+    <string name="widget_overview_name">Budget Overview</string>
+    <string name="widget_overview_desc">Remaining balance, total income, fixed &amp; daily expenses at a glance.</string>
+    <string name="widget_quick_add_name">Quick Add Expense</string>
+    <string name="widget_quick_add_desc">One-tap shortcuts to log expenses or income instantly.</string>
+    <string name="widget_daily_allowance_name">Daily Allowance</string>
+    <string name="widget_daily_allowance_desc">Safe-to-spend today and today\'s spending total.</string>
+    <string name="notification_channel_bills">Fixed Bill Reminders</string>
+    <string name="notification_channel_bills_desc">Reminders for upcoming and overdue recurring bills.</string>
+</resources>

@@ -1,0 +1,69 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Clip bill strictly inside wallet opening bounds -->
+    <group>
+        <clip-path android:pathData="M31,14 L76,14 L76,40 L31,40 Z" />
+        <!-- Peeking banknote tucked cleanly inside wallet pocket -->
+        <group
+            android:pivotX="53"
+            android:pivotY="38"
+            android:rotation="-18">
+            <path
+                android:fillColor="#93C5FD"
+                android:pathData="M40,26 L68,26 C69.5,26 70.5,27 70.5,28.5 L70.5,48 L37.5,48 L37.5,28.5 C37.5,27 38.5,26 40,26 Z" />
+            <path
+                android:fillColor="#DBEAFE"
+                android:pathData="M42.5,29 L65.5,29 L65.5,45 L42.5,45 Z" />
+        </group>
+    </group>
+
+    <!-- Deep royal blue back wallet rim -->
+    <path
+        android:fillColor="#1E40AF"
+        android:pathData="M33,28 L70,28 C73.5,28 76,30.5 76,34 L76,46 L31,46 L31,32 C31,29.8 31.8,28 33,28 Z" />
+
+    <!-- Re-draw clipped bill in front of back rim, behind front body -->
+    <group>
+        <clip-path android:pathData="M32,12 L75,12 L75,35.5 L32,35.5 Z" />
+        <group
+            android:pivotX="53"
+            android:pivotY="37"
+            android:rotation="-17">
+            <path
+                android:fillColor="#93C5FD"
+                android:pathData="M41,24 L69,24 C70.5,24 71.5,25 71.5,26.5 L71.5,46 L38.5,46 L38.5,26.5 C38.5,25 39.5,24 41,24 Z" />
+            <path
+                android:fillColor="#DBEAFE"
+                android:pathData="M43.5,27 L66.5,27 L66.5,43 L43.5,43 Z" />
+        </group>
+    </group>
+
+    <!-- Small navy fold shadow behind clasp -->
+    <path
+        android:fillColor="#0B1E4A"
+        android:pathData="M71,44 L77.5,44 C79,44 80,45.2 80,46.8 L80,50 L71,50 Z" />
+
+    <!-- Main Banking Blue Wallet-P body with stretched bottom leg -->
+    <path
+        android:fillColor="#1D5BF0"
+        android:pathData="M34,28 C32.3,28 31,29.6 31,32 L31,81 L40.5,81 C45.2,81 48,78.2 48,73.5 L48,66 L64,66 C71.5,66 76,61.2 76,53.5 L76,41 C76,36.2 72.5,33.5 67.5,33.5 L36.5,33.5 C34.5,33.5 33.5,32.5 33.5,31 C33.5,29.5 34.5,28.5 36.5,28.5 L34,28 Z" />
+
+    <!-- Deep royal blue inner slot opening shadow -->
+    <path
+        android:fillColor="#1E40AF"
+        android:pathData="M34.5,28 L70,28 L70,30.5 L36.5,30.5 C35.2,30.5 34.5,31.2 34.5,32 C34.5,32.8 35.2,33.5 36.5,33.5 L33.5,33.5 C31.8,33.5 31,32.3 31,31 C31,29.2 32.5,28 34.5,28 Z" />
+
+    <!-- Side clasp tab in deep royal blue -->
+    <path
+        android:fillColor="#1E40AF"
+        android:pathData="M65.5,46 L80,46 L80,58.5 L65.5,58.5 C61.8,58.5 59,55.7 59,52.25 C59,48.8 61.8,46 65.5,46 Z" />
+
+    <!-- Cream circular clasp button -->
+    <path
+        android:fillColor="#FAF6EE"
+        android:pathData="M66.2,52.25 m-3.6,0 a3.6,3.6 0,1 1,7.2 0 a3.6,3.6 0,1 1,-7.2 0" />
+</vector>
