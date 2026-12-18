@@ -1,5 +1,6 @@
 package com.paisatrack.app.ui.goals
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -104,11 +105,33 @@ fun GoalsAndDebtsScreen(
                         }
                     } else {
                         items(state.savingsGoals, key = { it.id }) { goal ->
-                            ElevatedCard(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                            val isDone = goal.progress >= 1f
+                            val barColor = if (isDone) com.paisatrack.app.ui.theme.PakistanGreen else com.paisatrack.app.ui.theme.PrimaryBlue
+                            Surface(
+                                shape = RoundedCornerShape(18.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
                                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Text(goal.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                                        Text("${(goal.progress * 100).toInt()}%", style = MaterialTheme.typography.labelLarge, color = Color(goal.colorHex))
+                                        if (isDone) {
+                                            Surface(
+                                                shape = RoundedCornerShape(999.dp),
+                                                color = com.paisatrack.app.ui.theme.PakistanGreen
+                                            ) {
+                                                Text(
+                                                    "Completed",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = Color.White,
+                                                    fontWeight = FontWeight.Bold,
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                                                )
+                                            }
+                                        } else {
+                                            Text("${(goal.progress * 100).toInt()}%", style = MaterialTheme.typography.labelLarge, color = com.paisatrack.app.ui.theme.PrimaryBlue)
+                                        }
                                         IconButton(onClick = { onDeleteGoal(goal.id) }) {
                                             Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete goal")
                                         }
@@ -116,7 +139,8 @@ fun GoalsAndDebtsScreen(
                                     LinearProgressIndicator(
                                         progress = { goal.progress },
                                         modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
-                                        color = Color(goal.colorHex)
+                                        color = barColor,
+                                        trackColor = MaterialTheme.colorScheme.surfaceVariant
                                     )
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                         Text(
@@ -144,7 +168,12 @@ fun GoalsAndDebtsScreen(
                     } else {
                         items(state.debts, key = { it.id }) { debt ->
                             val accent = if (debt.type == DebtType.LENT) BrandGreen else BrandRed
-                            ElevatedCard(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                            Surface(
+                                shape = RoundedCornerShape(18.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
                                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Column(modifier = Modifier.weight(1f)) {
@@ -185,7 +214,12 @@ fun GoalsAndDebtsScreen(
                         }
                     } else {
                         items(state.committees, key = { it.id }) { bc ->
-                            ElevatedCard(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                            Surface(
+                                shape = RoundedCornerShape(18.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
                                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Column(modifier = Modifier.weight(1f)) {

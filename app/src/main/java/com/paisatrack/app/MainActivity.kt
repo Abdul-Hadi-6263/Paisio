@@ -6,6 +6,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
@@ -230,36 +232,74 @@ private fun PaisaTrackMainScaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (showChrome) {
-                NavigationBar {
-                    tabs.forEach { tab ->
-                        NavigationBarItem(
-                            selected = currentRoute == tab.route,
-                            onClick = {
-                                navController.navigate(tab.route) {
-                                    popUpTo(Routes.HOME) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = { Text(tab.label) }
-                        )
-                    }
-                }
-            }
-        },
-        floatingActionButton = {
-            if (showChrome) {
-                FloatingActionButton(
-                    onClick = {
-                        editingItem = null
-                        sheetInitialType = TransactionType.DAILY_EXPENSE
-                        showAddSheet = true
-                    },
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
+                Surface(
+                    color = MaterialTheme.colorScheme.surface,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
-                    Icon(Icons.Rounded.Add, contentDescription = "Add transaction")
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceAround
+                    ) {
+                        val leftTabs = tabs.take(2)
+                        val rightTabs = tabs.drop(2)
+
+                        leftTabs.forEach { tab ->
+                            BottomNavTabItem(
+                                tab = tab,
+                                selected = currentRoute == tab.route,
+                                onClick = {
+                                    navController.navigate(tab.route) {
+                                        popUpTo(Routes.HOME) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        Box(
+                            modifier = Modifier
+                                .offset(y = (-8).dp)
+                                .size(52.dp)
+                                .background(
+                                    color = com.paisatrack.app.ui.theme.PrimaryBlue,
+                                    shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
+                                )
+                                .clickable {
+                                    editingItem = null
+                                    sheetInitialType = TransactionType.DAILY_EXPENSE
+                                    showAddSheet = true
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                Icons.Rounded.Add,
+                                contentDescription = "Quick Add",
+                                tint = androidx.compose.ui.graphics.Color.White,
+                                modifier = Modifier.size(26.dp)
+                            )
+                        }
+
+                        rightTabs.forEach { tab ->
+                            BottomNavTabItem(
+                                tab = tab,
+                                selected = currentRoute == tab.route,
+                                onClick = {
+                                    navController.navigate(tab.route) {
+                                        popUpTo(Routes.HOME) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -271,6 +311,16 @@ private fun PaisaTrackMainScaffold(
                         state = state,
                         onPrevMonth = { viewModel.shiftMonth(-1) },
                         onNextMonth = { viewModel.shiftMonth(1) },
+                        onQuickAddExpense = {
+                            editingItem = null
+                            sheetInitialType = TransactionType.DAILY_EXPENSE
+                            showAddSheet = true
+                        },
+                        onQuickAddIncome = {
+                            editingItem = null
+                            sheetInitialType = TransactionType.INCOME
+                            showAddSheet = true
+                        },
                         onEditTransaction = {
                             editingItem = it
                             showAddSheet = true
@@ -415,6 +465,46 @@ private fun PaisaTrackMainScaffold(
                 showAddSheet = false
                 editingItem = null
             }
+        )
+    }
+}
+
+@Composable
+private fun BottomNavTabItem(
+    tab: NavTab,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val activeColor = com.paisatrack.app.ui.theme.PrimaryBlue
+    val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(
+        modifier = modifier
+            .clickable { onClick() }
+            .padding(vertical = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .background(
+                    color = if (selected) MaterialTheme.colorScheme.primaryContainer else androidx.compose.ui.graphics.Color.Transparent,
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp)
+                )
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = tab.icon,
+                contentDescription = tab.label,
+                tint = if (selected) activeColor else mutedColor,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        Text(
+            text = tab.label,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (selected) activeColor else mutedColor
         )
     }
 }
